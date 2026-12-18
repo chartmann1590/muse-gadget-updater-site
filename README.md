@@ -1,2 +1,24 @@
-# muse-gadget-updater-site
-Public marketing site and privacy policy for the Muse Gadget Updater Android app.
+# Muse Gadget Updater — website
+
+Static site for the **Muse Gadget Updater** Android app (in development),
+served via GitHub Pages at
+`https://chartmann1590.github.io/muse-gadget-updater-site/`.
+
+## Files
+
+- `index.html` — marketing / overview page.
+- `privacy.html` — privacy policy (the Play listing points here).
+- `404.html` — GitHub Pages not-found page.
+- `styles.css` — all styling (system fonts, no external resources).
+- `images/` — the four cleared app screenshots used on the site.
+
+## Notes
+
+- Plain HTML/CSS. No build step, no JavaScript, no external CDNs, fonts,
+  analytics, or trackers.
+- The app is in development and not released; the site says so plainly and
+  makes no availability claims.
+- Muse Gadget Updater is an independent app by Hartmann Studios for devices
+  built with the open-source Muse Gadget SDK; it is not affiliated with or
+  endorsed by Meta.
+- Contact: charles.h.hartmann1@gmail.com

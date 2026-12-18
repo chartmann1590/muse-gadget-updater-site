@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse Gadget Updater — firmware updates for Muse Gadget SDK devices (in development)</title>
+  <meta name="description" content="Muse Gadget Updater is an Android companion app in development for updating firmware on Muse Gadget SDK devices over Bluetooth LE. Built with plain-language guidance. Not released yet.">
+  <meta property="og:title" content="Muse Gadget Updater — in development">
+  <meta property="og:description" content="An Android companion app in development for updating firmware on Muse Gadget SDK devices over Bluetooth LE. Plain language, always a way forward.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muse Gadget Updater">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23000'/%3E%3Cpath d='M4 10a6 6 0 0 1 8 0' stroke='%234da3ff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 12a3.5 3.5 0 0 1 4 0' stroke='%234da3ff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='14' r='1' fill='%234da3ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Muse Gadget Updater home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M6 13a9 9 0 0 1 12 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M9 16a4.5 4.5 0 0 1 6 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="12" cy="19" r="1.6" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Muse Gadget Updater</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screens">Screens</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="#status">Status</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Android &middot; in development</p>
+          <h1>Firmware updates for your Muse Gadget, on your phone.</h1>
+          <p class="lead">
+            Muse Gadget Updater is an Android companion app, built to update
+            firmware on Muse Gadget SDK devices over Bluetooth LE. Today, the
+            documented client for a locally built image is the SDK&rsquo;s Python
+            bench client; this app is built to bring that same flow to the
+            phone.
+          </p>
+          <p class="status-note" role="note">
+            <strong>Status:</strong> the app is in development and not released.
+            The scanning and permission flows have been verified on a real
+            tablet, but the full connect&nbsp;&rarr;&nbsp;update&nbsp;&rarr;&nbsp;confirm
+            flow is still being verified on real gadget hardware before release.
+          </p>
+        </div>
+        <figure class="hero-shot">
+          <img src="images/splash.png" width="800" height="1280"
+               alt="The Muse Gadget Updater launch splash screen: the app name and a blue signal-arc icon on a dark background.">
+          <figcaption>The app&rsquo;s launch splash.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- What it does -->
+    <section class="section" id="what">
+      <div class="container">
+        <h2>What the app is built to do</h2>
+        <p class="section-intro">
+          Muse Gadget devices are ESP32 gadgets that receive firmware over
+          Bluetooth LE via the MCUmgr SMP service. The app is built around a
+          simple promise: verify before anything is sent, and never leave the
+          user stuck.
+        </p>
+
+        <div class="feature-grid" id="features">
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Pick &amp; verify first</h3>
+            <p>
+              You pick a <code>*.mcuboot.bin</code> firmware file, and the app
+              verifies it before anything is sent: the MCUboot envelope, the
+              Muse image head, chip and board identity, BLE-update capability,
+              and SHA-256. Wrong board, wrong chip, not-a-Muse images, or
+              token-bearing images this confirm-press client can&rsquo;t send
+              get a plain-language hard stop.
+            </p>
+          </article>
+
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 13a9 9 0 0 1 12 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M9 16a4.5 4.5 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <circle cx="12" cy="19" r="1.6" fill="currentColor"/>
+            </svg>
+            <h3>Scan &amp; connect</h3>
+            <p>
+              A Bluetooth LE scan for nearby Muse gadgets, with plain-language
+              permission guidance and a way out of every denial state &mdash;
+              Bluetooth off, permission denied, nothing found.
+            </p>
+          </article>
+
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 11V6a3 3 0 0 1 6 0v5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <rect x="6" y="11" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/>
+              <path d="M12 14.5v2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <h3>Confirm-press update</h3>
+            <p>
+              When the gadget asks you to press to confirm, the upload
+              controller is built to wait and retry instead of aborting the way
+              stock MCUmgr libraries do &mdash; then test-boot, wait for the
+              gadget to return, and confirm a healthy image. If the gadget went
+              back to the previous firmware, it reports a rollback plainly.
+            </p>
+          </article>
+
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+              <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+              <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+              <path d="M14 17.5h6M17 14.5l3 3-3 3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Devices, stats &amp; history</h3>
+            <p>
+              Multiple saved gadgets, per-device stats limited to what the
+              gadget actually exposes &mdash; never invented stats &mdash; and a
+              local update history. No account, no backend.
+            </p>
+          </article>
+        </div>
+
+        <p class="fine-print">
+          The app is designed for Muse Gadget SDK devices that take BLE/SMP
+          updates. Everything runs on your phone: dark Material 3 design, plain
+          language throughout.
+        </p>
+      </div>
+    </section>
+
+    <!-- Decorative divider (abstract, clearly decorative) -->
+    <div class="signal-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 40" width="120" height="40" focusable="false">
+        <path d="M20 34a40 40 0 0 1 80 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+        <path d="M35 34a26 26 0 0 1 50 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M48 34a13 13 0 0 1 24 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.9"/>
+        <circle cx="60" cy="36" r="2.5" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Screenshots: honest guidance states -->
+    <section class="section" id="screens">
+      <div class="container">
+        <h2>Plain language, always a way forward</h2>
+        <p class="section-intro">
+          The screens below are real app screens &mdash; specifically the
+          guidance states, because getting stuck is where companion apps
+          usually fail. Each one says what happened and offers the next step.
+        </p>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="images/bluetooth-off.png" width="800" height="1280" loading="lazy"
+                 alt="The scan screen with Bluetooth switched off: the app explains that Bluetooth is off and asks the user to turn it on to continue scanning.">
+            <figcaption>Bluetooth off: the scan screen explains what&rsquo;s missing and what to do next.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/permission-denied.png" width="800" height="1280" loading="lazy"
+                 alt="The permission-denied card: after the user declined the Bluetooth permission, the app shows Ask again and Open settings buttons rather than dead-ending.">
+            <figcaption>Permission denied: an &ldquo;Ask again&rdquo; and &ldquo;Open settings&rdquo; path instead of a dead end.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/scan-finished-empty.png" width="800" height="1280" loading="lazy"
+                 alt="The scan screen after a scan has finished and found no devices: it tells the user no gadgets were found and that scanning can be run again.">
+            <figcaption>Scan finished with no devices found &mdash; still tells you the scan ran and you can run it again.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status / independence -->
+    <section class="section" id="status">
+      <div class="container two-col">
+        <div>
+          <h2>Where things stand</h2>
+          <p>
+            The app is in development and <strong>not released</strong>. The
+            scan and permission flows have been verified on a real tablet. The
+            full connect&nbsp;&rarr;&nbsp;stats&nbsp;&rarr;&nbsp;firmware-update
+            flow is still being verified against real gadget hardware before
+            release &mdash; so far a gadget has only appeared passively in scan
+            results. There is no release date, no download, and no store
+            listing yet. When the app is released, this page will say so.
+          </p>
+        </div>
+        <div>
+          <h2>Independence note</h2>
+          <p>
+            Muse Gadget Updater is an independent app by Hartmann Studios for
+            devices built with the open-source Muse Gadget SDK. It is not
+            affiliated with or endorsed by Meta.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <a href="index.html">Home</a> &middot;
+        <a href="privacy.html">Privacy Policy</a> &middot;
+        <a href="mailto:charles.h.hartmann1@gmail.com">charles.h.hartmann1@gmail.com</a>
+      </p>
+      <p>&copy; 2026 Hartmann Studios. Independent app; not affiliated with or endorsed by Meta.</p>
+    </div>
+  </footer>
+</body>
+</html>
