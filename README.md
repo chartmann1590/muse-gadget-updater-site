@@ -21,4 +21,4 @@ served via GitHub Pages at
 - Muse Gadget Updater is an independent app by Hartmann Studios for devices
   built with the open-source Muse Gadget SDK; it is not affiliated with or
   endorsed by Meta.
-- Contact: charles.h.hartmann1@gmail.com
+- Contact: hartmannstudios@charleshartmann.com
