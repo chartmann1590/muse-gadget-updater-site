@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muse Gadget Updater — firmware updates for Muse Gadget SDK devices (in development)</title>
-  <meta name="description" content="Muse Gadget Updater is an Android companion app in development for updating firmware on Muse Gadget SDK devices over Bluetooth LE. Built with plain-language guidance. Not released yet.">
+  <meta name="description" content="Muse Gadget Updater is an Android companion app in development for updating firmware on Muse Gadget SDK devices over Bluetooth LE. Scanning, connect, and gadget reads are verified on real hardware; the update flow is not. Not released yet.">
   <meta property="og:title" content="Muse Gadget Updater — in development">
-  <meta property="og:description" content="An Android companion app in development for updating firmware on Muse Gadget SDK devices over Bluetooth LE. Plain language, always a way forward.">
+  <meta property="og:description" content="An Android companion app in development for updating firmware on Muse Gadget SDK devices over Bluetooth LE. Scanning, connecting, and gadget reads are verified on a real gadget; the update flow has never run. Not released.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muse Gadget Updater">
   <meta name="theme-color" content="#000000">
@@ -53,9 +53,9 @@
           </p>
           <p class="status-note" role="note">
             <strong>Status:</strong> the app is in development and not released.
-            The scanning and permission flows have been verified on a real
-            tablet, but the full connect&nbsp;&rarr;&nbsp;update&nbsp;&rarr;&nbsp;confirm
-            flow is still being verified on real gadget hardware before release.
+            Scanning, permissions, connecting, and reading a real gadget are
+            verified on real hardware; the firmware-update flow has never run,
+            so no image has ever been sent to a gadget with this app.
           </p>
         </div>
         <figure class="hero-shot">
@@ -73,8 +73,8 @@
         <p class="section-intro">
           Muse Gadget devices are ESP32 gadgets that receive firmware over
           Bluetooth LE via the MCUmgr SMP service. The app is built around a
-          simple promise: verify before anything is sent, and never leave the
-          user stuck.
+          simple design goal: verify before anything is sent, and give the
+          user a way forward from every state.
         </p>
 
         <div class="feature-grid" id="features">
@@ -85,13 +85,14 @@
             </svg>
             <h3>Pick &amp; verify first</h3>
             <p>
-              You pick a <code>*.mcuboot.bin</code> firmware file, and the app
-              verifies it before anything is sent: the MCUboot envelope, the
+              Designed to take a <code>*.mcuboot.bin</code> firmware file and
+              verify it before anything is sent: the MCUboot envelope, the
               Muse image head, chip and board identity, BLE-update capability,
               and SHA-256. Wrong board, wrong chip, not-a-Muse images, or
               token-bearing images this confirm-press client can&rsquo;t send
-              get a plain-language hard stop.
+              are meant to get a plain-language hard stop.
             </p>
+            <p class="fine-print">The update flow is untested on hardware.</p>
           </article>
 
           <article class="card">
@@ -104,7 +105,8 @@
             <p>
               A Bluetooth LE scan for nearby Muse gadgets, with plain-language
               permission guidance and a way out of every denial state &mdash;
-              Bluetooth off, permission denied, nothing found.
+              Bluetooth off, permission denied, nothing found. Verified on a
+              real tablet, and the scan finds and connects to a real gadget.
             </p>
           </article>
 
@@ -116,11 +118,15 @@
             </svg>
             <h3>Confirm-press update</h3>
             <p>
-              When the gadget asks you to press to confirm, the upload
-              controller is built to wait and retry instead of aborting the way
-              stock MCUmgr libraries do &mdash; then test-boot, wait for the
-              gadget to return, and confirm a healthy image. If the gadget went
-              back to the previous firmware, it reports a rollback plainly.
+              Built to wait and retry when the gadget asks you to press to
+              confirm, instead of aborting the way stock MCUmgr libraries do
+              &mdash; then test-boot, wait for the gadget to return, and
+              confirm a healthy image. If the gadget went back to the previous
+              firmware, it is meant to report a rollback plainly.
+            </p>
+            <p class="fine-print">
+              This flow has never run: no firmware upload, test-boot,
+              confirmation, or rollback has happened on any hardware yet.
             </p>
           </article>
 
@@ -133,9 +139,11 @@
             </svg>
             <h3>Devices, stats &amp; history</h3>
             <p>
-              Multiple saved gadgets, per-device stats limited to what the
-              gadget actually exposes &mdash; never invented stats &mdash; and a
-              local update history. No account, no backend.
+              Per-device stats are limited to what the gadget actually exposes
+              &mdash; never invented stats &mdash; and a read of a real gadget
+              showed exactly which fields it doesn&rsquo;t provide. Saved
+              gadgets and a local update history are designed features. No
+              account, no backend.
             </p>
           </article>
         </div>
@@ -193,13 +201,27 @@
         <div>
           <h2>Where things stand</h2>
           <p>
-            The app is in development and <strong>not released</strong>. The
-            scan and permission flows have been verified on a real tablet. The
-            full connect&nbsp;&rarr;&nbsp;stats&nbsp;&rarr;&nbsp;firmware-update
-            flow is still being verified against real gadget hardware before
-            release &mdash; so far a gadget has only appeared passively in scan
-            results. There is no release date, no download, and no store
-            listing yet. When the app is released, this page will say so.
+            The app is in development and <strong>not released</strong>. There
+            is no release date, no download, and no store listing.
+          </p>
+          <p>
+            On December 21, 2026, the app read a real Waveshare
+            ESP32-S3-Touch-AMOLED-1.75C gadget from a real Android tablet. The
+            scan found the gadget and connected to it, and the read over that
+            connection showed slot&nbsp;0 active and running with Version
+            1.0.0, along with the manufacturer, the model, and the firmware
+            revision. It also named the fields the device doesn&rsquo;t provide
+            &mdash; serial number and hardware revision &mdash; and noted that a
+            constant 100% battery can mean there is no battery sensor. The scan
+            and permission guidance flows were verified on a real tablet
+            earlier.
+          </p>
+          <p>
+            <strong>The update flow has never run.</strong> No firmware upload,
+            test-boot, confirmation, or rollback has happened, on any hardware.
+            Nobody has sent an image to a gadget with this app. The update
+            features above are what the app is built to do, not what it has
+            been shown to do.
           </p>
         </div>
         <div>
