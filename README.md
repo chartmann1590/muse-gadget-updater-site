@@ -1,6 +1,6 @@
-# Muse Gadget Updater — website
+# Gadget Firmware Updater — website
 
-Static site for the **Muse Gadget Updater** Android app (in development),
+Static site for the **Gadget Firmware Updater** Android app (in development),
 served via GitHub Pages at
 `https://chartmann1590.github.io/muse-gadget-updater-site/`.
 
@@ -19,7 +19,9 @@ served via GitHub Pages at
 - The app is in development and not released; the site says so plainly and
   makes no availability claims. There is no Play listing, no download, and no
   release date.
-- Muse Gadget Updater is an independent app by Hartmann Studios for devices
-  built with the open-source Muse Gadget SDK; it is not affiliated with or
-  endorsed by Meta.
+- Gadget Firmware Updater is an independent, unofficial app by Hartmann
+  Studios for Muse Gadget SDK devices. It is not affiliated with, endorsed by,
+  sponsored by, or supported by Meta Platforms, Inc. Muse and Muse Gadgets are
+  trademarks or product names of Meta Platforms, Inc., used only to describe
+  the devices this app is compatible with.
 - Contact: hartmannstudios@charleshartmann.com
