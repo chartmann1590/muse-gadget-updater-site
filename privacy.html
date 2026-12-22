@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Gadget Firmware Updater</title>
-  <meta name="description" content="Privacy policy for Gadget Firmware Updater: no accounts, no backend, no analytics of our own. Bluetooth and firmware files are handled on-device; ads are served by Google AdMob.">
+  <meta name="description" content="Privacy policy for Gadget Firmware Updater: no accounts, no backend. Bluetooth and firmware files are handled on-device; ads are served by Google AdMob; crash reports and consent-gated usage analytics go to Google Firebase.">
   <meta property="og:title" content="Privacy Policy — Gadget Firmware Updater">
-  <meta property="og:description" content="No accounts, no sign-in, no backend of ours, no analytics of our own, nothing sold. Details on Bluetooth, firmware files, on-device data, and AdMob.">
+  <meta property="og:description" content="No accounts, no sign-in, no backend of ours, nothing sold. Details on Bluetooth, firmware files, on-device data, AdMob, and Firebase crash reporting.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gadget Firmware Updater">
   <meta name="theme-color" content="#000000">
@@ -50,7 +50,10 @@
           is in development and not yet published or released. The app has no
           accounts, no sign-in, and no backend or server of
           ours &mdash; we do not operate a server for this app. It runs no
-          analytics or tracking services of our own. We do not sell, rent, or
+          analytics or tracking services that we operate ourselves; the only
+          third-party services are Google AdMob (advertising) and Google
+          Firebase (crash reporting and, only where your consent allows,
+          usage analytics &mdash; see below). We do not sell, rent, or
           share personal data. Your gadgets, firmware files, and update
           history are handled on your device.
         </p>
@@ -94,6 +97,35 @@
           This data never leaves your device. You can remove devices and clear
           your history inside the app, and uninstalling the app or clearing its
           data deletes all of it.
+        </p>
+
+        <h2>Crash reports and usage analytics (Google Firebase)</h2>
+        <p>
+          The app uses Google Firebase for two services:
+        </p>
+        <ul>
+          <li>
+            <strong>Crash reporting (Crashlytics):</strong> when the app
+            crashes, a crash report &mdash; stack trace, device and app
+            version information, and diagnostics &mdash; is sent to Google
+            so the developer can fix the crash. This is on by default.
+          </li>
+          <li>
+            <strong>Usage analytics (Google Analytics):</strong> this is
+            off by default. It is enabled only if the consent choices you
+            make in the app&rsquo;s Privacy options form allow it; if you
+            deny consent, analytics stays off. When enabled, it collects
+            anonymous usage data &mdash; app interactions, screens viewed,
+            and a coarse approximate location derived from your IP address.
+          </li>
+        </ul>
+        <p>
+          Neither service receives your Bluetooth device names or addresses,
+          your firmware file names, or any checksums or hashes of your
+          firmware files. Your saved gadgets, update history, and the app&rsquo;s
+          database never leave your device. Data processed by Firebase is
+          governed by the <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Privacy and Terms</a>
+          and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.
         </p>
 
         <h2>Advertising (Google AdMob)</h2>
